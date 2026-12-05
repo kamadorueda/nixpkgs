@@ -26,5 +26,6 @@ buildGoModule (finalAttrs: {
     homepage = "https://github.com/emersion/hydroxide";
     license = lib.licenses.mit;
     mainProgram = "hydroxide";
+    maintainers = with lib.maintainers; [ kamadorueda ];
   };
 })
