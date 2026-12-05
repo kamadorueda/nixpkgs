@@ -4,6 +4,7 @@
   fetchFromGitHub,
   zig_0_17,
   versionCheckHook,
+  nix-update-script,
 }:
 
 let
@@ -11,19 +12,19 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "minizign";
-  version = "0.1.14";
+  version = "0.2.0";
 
   src = fetchFromGitHub {
     owner = "jedisct1";
     repo = "zig-minisign";
     tag = finalAttrs.version;
-    hash = "sha256-th5jVLbGDfTJcciNevBZ+/w3Et3OW+puGHu9NexCsQs=";
+    hash = "sha256-sQK+BWBHJUpAqjn1rDGFp2RL1A/ESkGhgGvqB9CV0qw=";
   };
 
   zigDeps = zig.fetchDeps {
     inherit (finalAttrs) src pname version;
     fetchAll = true;
-    hash = "sha256-DxNZw68RIExGcWFmL6Q/ks67dSQQSdKo5P4U9sPZfZg=";
+    hash = "sha256-OSzH4Kt5G3WxLKv3MoK6ShHN47hxvCmf9xxFghcV1fY=";
   };
 
   postConfigure = ''
@@ -36,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Minisign reimplemented in Zig";
