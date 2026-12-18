@@ -6,22 +6,27 @@
   brotli,
   libsodium,
   installShellFiles,
+  pkg-config,
+  versionCheckHook,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "wal-g";
-  version = "3.0.7";
+  version = "3.0.11";
 
   src = fetchFromGitHub {
     owner = "wal-g";
     repo = "wal-g";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-kUn1pJEdGec+WIZivqVAhELoBTKOF4E07Ovn795DgIY=";
+    sha256 = "sha256-0HAegP2N1Uy63/i7eeENrqk/oyzVe+DCDuf62a4G+Ao=";
   };
 
-  vendorHash = "sha256-TwYl3B/VS24clUv1ge/RroULIY/04xTxc11qPNGhnfs=";
+  vendorHash = "sha256-onYcQKHjUdNMqWRJ0WSiIOUx+UVyAxJnVaH1fpvbJBU=";
 
-  nativeBuildInputs = [ installShellFiles ];
+  nativeBuildInputs = [
+    installShellFiles
+    pkg-config
+  ];
 
   buildInputs = [
     brotli
@@ -50,6 +55,9 @@ buildGoModule (finalAttrs: {
       --bash <($out/bin/wal-g completion bash) \
       --zsh <($out/bin/wal-g completion zsh)
   '';
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
 
   meta = {
     homepage = "https://github.com/wal-g/wal-g";
