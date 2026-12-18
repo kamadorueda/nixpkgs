@@ -55,6 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "http://sipp.sf.net";
     description = "SIPp testing tool";
     mainProgram = "sipp";
+    maintainers = with lib.maintainers; [ kamadorueda ];
     license = lib.licenses.gpl3;
     platforms = lib.platforms.unix;
   };
