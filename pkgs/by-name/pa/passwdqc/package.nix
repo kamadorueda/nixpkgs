@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   libxcrypt,
   pam,
   pkg-config,
@@ -10,22 +9,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "passwdqc";
-  version = "2.0.3";
+  version = "2.1.0";
 
   src = fetchFromGitHub {
     owner = "openwall";
     repo = "passwdqc";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-EgPeccqS+DDDMBVMc4bd70EMnXFuyglftxuqoaYHwNY=";
+    hash = "sha256-L8xfBvCCvZz7GLVUVQewOaRHNTTUOiQ+dSZZHkI1kq8=";
   };
-
-  patches = [
-    (fetchpatch {
-      name = "0001-fix-solaris-macos-builds.patch";
-      url = "https://github.com/openwall/passwdqc/commit/fbf38229857f3d1982aa305c20da5e1ea0195b3e.patch";
-      hash = "sha256-FaEWROHwFzd4ZTeKyPvuAr9vcgnHEv8MhERblIU8JC4=";
-    })
-  ];
 
   outputs = [
     "out"
