@@ -64,6 +64,6 @@ buildGoModule (finalAttrs: {
     license = lib.licenses.asl20;
     description = "Archival restoration tool for PostgreSQL";
     mainProgram = "wal-g";
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ kamadorueda ];
   };
 })
