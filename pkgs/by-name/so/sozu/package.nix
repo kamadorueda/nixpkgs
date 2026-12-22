@@ -3,28 +3,36 @@
   stdenv,
   rustPlatform,
   fetchFromGitHub,
+  pkg-config,
   protobuf,
   rust-jemalloc-sys,
+  aws-lc,
   nix-update-script,
   versionCheckHook,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sozu";
-  version = "2.3.6";
+  version = "2.3.8";
 
   src = fetchFromGitHub {
     owner = "sozu-proxy";
     repo = "sozu";
     tag = finalAttrs.version;
-    hash = "sha256-1fUO5II+tg4cmZ0gj6rRNOvkOq/hobav3FlZm3OuIiE=";
+    hash = "sha256-/enQLGvii1550BdraYU5rwdAxqHPhsAxi8QH3WPkbtQ=";
   };
 
-  cargoHash = "sha256-XHL1T/+WQJKIbkYckV6qLPDq/RwP7ffXhFeO5M6WiPo=";
+  cargoHash = "sha256-1Hr7kcwjFaxEpncRjjsYgPjo3stFs5i5wI4Yfc6rFDc=";
 
-  nativeBuildInputs = [ protobuf ];
+  nativeBuildInputs = [
+    pkg-config
+    protobuf
+  ];
 
-  buildInputs = [ rust-jemalloc-sys ];
+  buildInputs = [
+    aws-lc
+    rust-jemalloc-sys
+  ];
 
   doCheck = false;
 
