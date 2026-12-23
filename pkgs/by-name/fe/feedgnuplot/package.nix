@@ -20,13 +20,13 @@ in
 
 perlPackages.buildPerlPackage rec {
   pname = "feedgnuplot";
-  version = "1.61";
+  version = "1.64";
 
   src = fetchFromGitHub {
     owner = "dkogan";
     repo = "feedgnuplot";
     tag = "v${version}";
-    hash = "sha256-r5rszxr65lSozkUNaqfBn4I4XjLtvQ6T/BG366JXLRM=";
+    hash = "sha256-RQkkEKkassMsXeAolt7AEYcRMTvac4QsisPYrFSZ15U=";
   };
 
   outputs = [ "out" ];
@@ -75,6 +75,7 @@ perlPackages.buildPerlPackage rec {
   meta = {
     description = "General purpose pipe-oriented plotting tool";
     homepage = "https://github.com/dkogan/feedgnuplot/";
+    changelog = "https://github.com/dkogan/feedgnuplot/blob/${src.tag}/Changes";
     license = with lib.licenses; [
       artistic1
       gpl1Plus
