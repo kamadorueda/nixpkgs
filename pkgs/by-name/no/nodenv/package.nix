@@ -6,7 +6,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nodenv";
-  version = "1.5.0";
+  version = "1.6.2";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -15,17 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "nodenv";
     repo = "nodenv";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PGeZKL7qsffMAZIsCLB244Fuu48GyWw5Rh67ePu6h38=";
+    hash = "sha256-mcufvNPjLkriafbCkLH6gLNL/4+3qEZce5uNEtaUBrs=";
   };
-
-  buildPhase = ''
-    runHook preBuild
-
-    bash src/configure
-    make -C src
-
-    runHook postBuild
-  '';
 
   installPhase = ''
     runHook preInstall
