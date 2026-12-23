@@ -7,22 +7,22 @@
 
 buildGoModule (finalAttrs: {
   pname = "rdap";
-  version = "0.10.0";
+  version = "0.10.2";
 
   src = fetchFromGitHub {
     owner = "openrdap";
     repo = "rdap";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dlRIKf/NikCxiKub6qFmC+e3J1XllaVodzVZvUyvycE=";
+    hash = "sha256-1KPI6fiw6idcOQboLkdze4LaDdfELEZKsXJD1ainXLc=";
   };
 
-  vendorHash = "sha256-F9kwlUwrV6cUT9C/xZx5TyDPoqTt8mt/uh+QYaSCiUw=";
+  vendorHash = "sha256-fuTi0mM3ch8cjt2Pgdz9AEaMj2T0a10cCuiTsaeLP6Q=";
 
   doCheck = false;
 
   ldflags = [
     "-s"
-    "-X=github.com/openrdap/rdap.version=${finalAttrs.version}"
+    "-X=github.com/openrdap/rdap.releaseVersion=${finalAttrs.version}"
   ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
@@ -34,7 +34,7 @@ buildGoModule (finalAttrs: {
   meta = {
     description = "Command line client for the Registration Data Access Protocol (RDAP)";
     homepage = "https://www.openrdap.org/";
-    changelog = "https://github.com/openrdap/rdap/releases/tag/v${finalAttrs.src.tag}";
+    changelog = "https://github.com/openrdap/rdap/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ sebastianblunt ];
     mainProgram = "rdap";
