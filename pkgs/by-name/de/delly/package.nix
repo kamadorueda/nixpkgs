@@ -5,6 +5,7 @@
   boost,
   bzip2,
   htslib,
+  libdeflate,
   llvmPackages,
   xz,
   zlib,
@@ -14,19 +15,20 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "delly";
-  version = "2.8.2";
+  version = "2.8.5";
 
   src = fetchFromGitHub {
     owner = "dellytools";
     repo = "delly";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pSXTcqRbbIrvWT6pPjFtLoMP+/TqN4SJ03VEUDOpw0o=";
+    hash = "sha256-U+G0rbgOQTQz20q02wx/GGwyJdWQvKEAKUnbP5U5/qg=";
   };
 
   buildInputs = [
     boost
     bzip2
     htslib
+    libdeflate
     xz
     zlib
   ]
