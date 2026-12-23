@@ -4,25 +4,26 @@
   fetchFromGitHub,
   cmake,
   calceph,
+  curl,
   withCalceph ? true,
   cppSupport ? true,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "supernovas";
-  version = "1.6.0";
+  version = "1.8.0";
 
   src = fetchFromGitHub {
     owner = "Sigmyne";
     repo = "supernovas";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sLGl9Lh7bpvxhQ568kmwOMgVxFhH2lDRY/ftX6Oqm2w=";
+    hash = "sha256-aJMIGiRnyZw4I2xdJBs4kCBNAS0hgtOygISaYIcVn5o=";
   };
 
   nativeBuildInputs = [
     cmake
   ];
 
-  buildInputs = lib.optionals withCalceph [ calceph ];
+  buildInputs = [ curl ] ++ lib.optionals withCalceph [ calceph ];
 
   cmakeFlags = [
     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
@@ -37,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "High-performance astrometry library for C/C++";
     homepage = "https://smithsonian.github.io/SuperNOVAS/";
+    changelog = "https://github.com/Sigmyne/supernovas/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.unlicense;
     maintainers = with lib.maintainers; [ kiranshila ];
     platforms = lib.platforms.all;
