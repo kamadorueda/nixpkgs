@@ -35,16 +35,16 @@ in
 
 buildGoModule (finalAttrs: {
   pname = "berglas";
-  version = "2.0.19";
+  version = "2.0.22";
 
   src = fetchFromGitHub {
     owner = "GoogleCloudPlatform";
     repo = "berglas";
-    rev = "v${finalAttrs.version}";
-    sha256 = "sha256-i8Wosl4SN5zZCx2YYCzhUASfnQrzGQgnmjRzdJf3aag=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-NqQoo9TFmrGZOmiGGoBAUXqs5OQhR33gdL8mbdR6j8U=";
   };
 
-  vendorHash = "sha256-+O9AUl4SeplUvxlIsZGxrIsscjEJWU9hR4FvekkzFS0=";
+  vendorHash = "sha256-RlIODFLyh3DsA+qTMlhcwMHgR6renBmxOnVEncK8p2U=";
 
   ldflags = [
     "-s"
@@ -63,6 +63,7 @@ buildGoModule (finalAttrs: {
   meta = {
     description = "Tool for managing secrets on Google Cloud";
     homepage = "https://github.com/GoogleCloudPlatform/berglas";
+    changelog = "https://github.com/GoogleCloudPlatform/berglas/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.asl20;
     mainProgram = "berglas";
   };
