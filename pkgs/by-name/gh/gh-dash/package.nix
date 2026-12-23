@@ -8,16 +8,16 @@
 
 buildGo127Module (finalAttrs: {
   pname = "gh-dash";
-  version = "4.27.0";
+  version = "4.28.0";
 
   src = fetchFromGitHub {
     owner = "dlvhdr";
     repo = "gh-dash";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-1P0QuGBrOqdgFDZYrcEH4vxOB5lPt5aWP7pXUaJbsgk=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-Vn3zV6N6HN7cBiTCf5gqaL6wr8mxEJKAMMBjbZTammc=";
   };
 
-  vendorHash = "sha256-edFzZpM1DIwFnMLQlOuh5c8CFzYm3X2YheGFDgOLZ0I=";
+  vendorHash = "sha256-KtX46koRoAJxhCRWO93BYW3CirpV4BJFATM03CAB83Y=";
 
   ldflags = [
     "-s"
@@ -26,8 +26,8 @@ buildGo127Module (finalAttrs: {
   ];
 
   checkFlags = [
-    # requires network
-    "-skip=TestFullOutput"
+    # TestFullOutput requires network, TestSteepRepoNameInFooter a git checkout
+    "-skip=TestFullOutput|TestSteepRepoNameInFooter"
   ];
 
   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
