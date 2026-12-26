@@ -42,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Allows you to compose wallpapers ('root pixmaps') for X";
     homepage = "https://github.com/himdel/hsetroot";
     license = lib.licenses.gpl2Plus;
+    maintainers = with lib.maintainers; [ kamadorueda ];
     mainProgram = "hsetroot";
     platforms = lib.platforms.unix;
   };
