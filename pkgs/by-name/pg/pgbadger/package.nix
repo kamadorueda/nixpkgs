@@ -11,13 +11,13 @@
 
 perlPackages.buildPerlPackage rec {
   pname = "pgbadger";
-  version = "13.2";
+  version = "13.4";
 
   src = fetchFromGitHub {
     owner = "darold";
     repo = "pgbadger";
     tag = "v${version}";
-    hash = "sha256-i2EamGk+urwTQNaiphJw0QIjLq/OpRdQzsR6ytaZc7k=";
+    hash = "sha256-QYAGP/lUXtHGCirIJHUyrRP1ZADL52rfM4QYZvG5EH8=";
   };
 
   postPatch = ''
