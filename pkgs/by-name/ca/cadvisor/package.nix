@@ -18,6 +18,9 @@ buildGoModule (finalAttrs: {
     hash = "sha256-4pl6sN/BepCEo59VQ8x0ODBm1oRoWZ4Q1ayORXsFHZ4=";
   };
 
+  # InfluxDB storage panics when a sample has no network stats
+  patches = [ ./influxdb-nil-stats.patch ];
+
   modRoot = "./cmd";
 
   vendorHash = "sha256-ECLpq1vk2EqJo0DcKvCqLI7Bq3k8L8ji+wuC9It6jGw=";
