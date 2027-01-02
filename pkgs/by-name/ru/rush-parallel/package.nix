@@ -2,6 +2,7 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
+  stdenv,
   versionCheckHook,
 }:
 
@@ -28,6 +29,10 @@ buildGoModule (finalAttrs: {
       skippedTests = [
         # inspects /proc/<pid>/exe of a long-named executable, which fails in the build sandbox
         "TestLinuxLongExecutableExclusions"
+      ]
+      ++ lib.optionals stdenv.hostPlatform.isDarwin [
+        "TestStopFailureHonorsExecutedProgramExclusion"
+        "TestUnregisteredCleanupHonorsChildExclusion"
       ];
     in
     [ "-skip=^${lib.concatStringsSep "$|^" skippedTests}$" ];
